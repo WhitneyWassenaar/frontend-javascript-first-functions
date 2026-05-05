@@ -17,7 +17,16 @@ console.log(result);
 // greeter("Jan") geeft "Hoi Jan!"
 // greeter("Kees") geeft "Hoi Kees!"
 
+// --- Ik gebruik template strings maar ook nog de apostrof. Dat is niet zo netjes.---
+// function greeter(name) {
+//   return `"Hoi ${name}!"`
+// }
+// console.log(greeter("Jan"));
 
+function greeter(name) {
+  return `Hoi ${name}!`
+}
+console.log(greeter("Jan"))
 
 /* Opdracht 2 */
 // Schrijf een functie genaamd minutesToSeconds, die een hoeveelheid minuten verwacht (als een getal) en teruggeeft hoeveel seconden dat zijn.
@@ -25,8 +34,11 @@ console.log(result);
 // minutesToSeconds(1) geeft 60
 // minutesToSeconds(3) geeft 180
 // minutesToSeconds(23) geeft 1380
-
-
+function minutesToSeconds(minute) {
+  return minute * 60;
+}
+const minutesToSecondsInAVariable = minutesToSeconds(3); // Als je resultaat in een variabele opslaat dan kan je de variabele nog gebruiken, als je dat niet doet dan roep je meteen het resultaat op vanuit de functie
+console.log(minutesToSecondsInAVariable);
 
 /* Opdracht 3 */
 // Schrijf een functie genaamd merge, die twee strings verwacht en deze aan elkaar geplakt teruggeeft.
@@ -35,7 +47,11 @@ console.log(result);
 // merge("abra", "cadabra") geeft "abracadabra"
 // merge("zoet", "sappig") geeft "zoetsappig"
 
-
+function merge(word1,word2) {
+  return word1 + word2;
+}
+const mergeWords = merge("abra", "cadabra");
+console.log(mergeWords);
 
 
 /* Opdracht  4 */
@@ -43,6 +59,21 @@ console.log(result);
 // ---- Verwachte uitkomsten:
 // calculateDogYears(6) geeft "Jouw hond is 42 jaar oud in mensenjaren."
 // calculateDogYears(2) geeft "Jouw hond is 14 jaar oud in mensenjaren."
+
+// function calculateDogYears(dogYears) {
+//   return dogYears * 7;
+// }
+// const calculation = `Jouw hond is ${calculateDogYears(6)} jaar oud in mensenjaren`;
+// console.log(calculation);
+
+function calculateDogYears(dogYears) {
+  const humanYears = dogYears * 7;
+  return `Jouw hond is ${humanYears} jaar oud in mensenjaren`
+}
+const myDog = calculateDogYears(6);
+console.log(myDog);
+
+
 
 
 
@@ -54,6 +85,12 @@ console.log(result);
 // wrapper("beep", "_") geeft "_beep_"
 // wrapper("kaas", "Q") geeft "QkaasQ"
 
+function wrapper(word, char) {
+   return`${char}${word}${char}`
+}
+const wrap = wrapper("bril", "*");
+console.log(wrap);
+
 
 
 /* Bonus opdracht  */
@@ -61,5 +98,11 @@ console.log(result);
 // ---- Verwachte uitkomsten:
 // createDetailString({ firstName: 'Jan', lastName: 'Jansen', profession: 'docent'}) geeft "Het beroep vam Jan Jansen is docent."
 // createDetailString({ firstName: 'Kees', lastName: 'Klaasen', profession: 'brandweerman'}) geeft "Het beroep vam Kees Klaasen is brandweerman."
+function createDetailString(detailsObject) {
+  return `Het beroep van ${detailsObject.firstName} ${detailsObject.lastName} is ${detailsObject.profession}`
+}
+const detailPerson = {firstName: "Jan",
+lastName: "Janssen",
+profession: "docent"}
 
-
+console.log(createDetailString(detailPerson));
